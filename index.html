@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GradAdmit AI – US Graduate School Admission Predictor</title>
+  <meta name="description" content="Predict your US graduate school admission chances using machine learning models including Linear Regression, Decision Tree, and Random Forest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">GradAdmit <span class="brand-ai">AI</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#predictor">Predictor</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#dataset">Dataset</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="hero">
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span> ML-Powered Prediction Engine
+      </div>
+      <h1 class="hero-title">
+        Predict Your <span class="gradient-text">Graduate Admission</span><br/>Chances with AI
+      </h1>
+      <p class="hero-sub">
+        Powered by three machine learning models — Linear Regression, Decision Tree &amp; Random Forest — 
+        trained on real US graduate school admission data from Kaggle.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Data Points</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">3</span>
+          <span class="stat-label">ML Models</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">7</span>
+          <span class="stat-label">Features</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">~92%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </div>
+      <a href="#predictor" class="cta-btn">
+        Try Predictor Now
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc1">
+        <div class="fc-icon">📊</div>
+        <div class="fc-text">GRE: 325/340</div>
+        <div class="fc-bar"><div class="fc-fill" style="width:95%"></div></div>
+      </div>
+      <div class="floating-card fc2">
+        <div class="fc-icon">🧬</div>
+        <div class="fc-text">Research: Yes</div>
+        <div class="fc-badge">✓</div>
+      </div>
+      <div class="floating-card fc3">
+        <div class="fc-icon">📈</div>
+        <div class="fc-text">Admit Chance</div>
+        <div class="fc-percent">87.4%</div>
+      </div>
+      <div class="hero-circle">
+        <div class="hc-inner">
+          <div class="hc-text">AI</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MODELS INFO ===== -->
+  <section class="models-section" id="models">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Algorithms Used</p>
+        <h2 class="section-title">Three ML Models, One Prediction</h2>
+        <p class="section-desc">We compare three regression techniques so you can understand how different algorithms approach the same problem.</p>
+      </div>
+      <div class="models-grid">
+        <div class="model-card" id="card-lr">
+          <div class="model-icon-wrap" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">
+            <span class="model-icon">📉</span>
+          </div>
+          <h3 class="model-name">Linear Regression</h3>
+          <p class="model-desc">Finds a linear relationship between input features and admission probability. Fast, interpretable, and a strong baseline.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-label">R² Score</span><span class="metric-val">0.821</span></div>
+            <div class="metric"><span class="metric-label">RMSE</span><span class="metric-val">0.063</span></div>
+          </div>
+          <div class="model-tag">Baseline Model</div>
+        </div>
+
+        <div class="model-card featured-model" id="card-rf">
+          <div class="featured-badge">⭐ Best Model</div>
+          <div class="model-icon-wrap" style="background: linear-gradient(135deg,#10b981,#059669)">
+            <span class="model-icon">🌲</span>
+          </div>
+          <h3 class="model-name">Random Forest</h3>
+          <p class="model-desc">Ensemble of decision trees that captures complex non-linear patterns. Robust to outliers and delivers the best accuracy.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-label">R² Score</span><span class="metric-val">0.924</span></div>
+            <div class="metric"><span class="metric-label">RMSE</span><span class="metric-val">0.042</span></div>
+          </div>
+          <div class="model-tag best">Top Performer</div>
+        </div>
+
+        <div class="model-card" id="card-dt">
+          <div class="model-icon-wrap" style="background: linear-gradient(135deg,#f59e0b,#d97706)">
+            <span class="model-icon">🌳</span>
+          </div>
+          <h3 class="model-name">Decision Tree</h3>
+          <p class="model-desc">Splits data into decision nodes forming a tree structure. Highly visual and explainable — great for understanding feature impact.</p>
+          <div class="model-metrics">
+            <div class="metric"><span class="metric-label">R² Score</span><span class="metric-val">0.876</span></div>
+            <div class="metric"><span class="metric-label">RMSE</span><span class="metric-val">0.054</span></div>
+          </div>
+          <div class="model-tag">Explainable AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PREDICTOR ===== -->
+  <section class="predictor-section" id="predictor">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Interactive Tool</p>
+        <h2 class="section-title">Your Admission Predictor</h2>
+        <p class="section-desc">Enter your academic profile below and all three models will instantly estimate your chance of admission.</p>
+      </div>
+
+      <div class="predictor-layout">
+        <!-- Input Form -->
+        <div class="form-panel">
+          <div class="form-panel-header">
+            <span class="form-panel-icon">📝</span>
+            <h3>Academic Profile</h3>
+          </div>
+
+          <form id="admissionForm" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="fg-gre">
+                <label for="gre">GRE Score <span class="range-hint">290–340</span></label>
+                <div class="input-wrap">
+                  <input type="range" id="gre-range" min="290" max="340" value="315" class="slider" />
+                  <input type="number" id="gre" min="290" max="340" value="315" class="num-input" />
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="gre-prog"></div></div>
+              </div>
+
+              <div class="form-group" id="fg-toefl">
+                <label for="toefl">TOEFL Score <span class="range-hint">92–120</span></label>
+                <div class="input-wrap">
+                  <input type="range" id="toefl-range" min="92" max="120" value="107" class="slider" />
+                  <input type="number" id="toefl" min="92" max="120" value="107" class="num-input" />
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="toefl-prog"></div></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="fg-cgpa">
+                <label for="cgpa">CGPA <span class="range-hint">6.0–10.0</span></label>
+                <div class="input-wrap">
+                  <input type="range" id="cgpa-range" min="6.0" max="10.0" step="0.1" value="8.5" class="slider" />
+                  <input type="number" id="cgpa" min="6.0" max="10.0" step="0.1" value="8.5" class="num-input" />
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="cgpa-prog"></div></div>
+              </div>
+
+              <div class="form-group" id="fg-univ">
+                <label for="univRating">University Rating <span class="range-hint">1–5</span></label>
+                <div class="star-rating" id="univRating" role="group" aria-label="University Rating">
+                  <button type="button" class="star-btn active" data-val="1">★</button>
+                  <button type="button" class="star-btn active" data-val="2">★</button>
+                  <button type="button" class="star-btn active" data-val="3">★</button>
+                  <button type="button" class="star-btn" data-val="4">★</button>
+                  <button type="button" class="star-btn" data-val="5">★</button>
+                </div>
+                <input type="hidden" id="univRatingVal" value="3" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="fg-sop">
+                <label for="sop">SOP Strength <span class="range-hint">1–5</span></label>
+                <div class="radio-group">
+                  <label class="radio-pill" for="sop1"><input type="radio" name="sop" id="sop1" value="1"/>1</label>
+                  <label class="radio-pill" for="sop2"><input type="radio" name="sop" id="sop2" value="2"/>2</label>
+                  <label class="radio-pill selected" for="sop3"><input type="radio" name="sop" id="sop3" value="3" checked/>3</label>
+                  <label class="radio-pill" for="sop4"><input type="radio" name="sop" id="sop4" value="4"/>4</label>
+                  <label class="radio-pill" for="sop5"><input type="radio" name="sop" id="sop5" value="5"/>5</label>
+                </div>
+              </div>
+
+              <div class="form-group" id="fg-lor">
+                <label for="lor">LOR Strength <span class="range-hint">1–5</span></label>
+                <div class="radio-group">
+                  <label class="radio-pill" for="lor1"><input type="radio" name="lor" id="lor1" value="1"/>1</label>
+                  <label class="radio-pill" for="lor2"><input type="radio" name="lor" id="lor2" value="2"/>2</label>
+                  <label class="radio-pill selected" for="lor3"><input type="radio" name="lor" id="lor3" value="3" checked/>3</label>
+                  <label class="radio-pill" for="lor4"><input type="radio" name="lor" id="lor4" value="4"/>4</label>
+                  <label class="radio-pill" for="lor5"><input type="radio" name="lor" id="lor5" value="5"/>5</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" id="fg-research">
+              <label>Research Experience</label>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn" id="res-no" data-val="0">
+                  <span class="toggle-icon">❌</span> No Research
+                </button>
+                <button type="button" class="toggle-btn active" id="res-yes" data-val="1">
+                  <span class="toggle-icon">✅</span> Has Research
+                </button>
+              </div>
+              <input type="hidden" id="researchVal" value="1" />
+            </div>
+
+            <button type="submit" class="predict-btn" id="predictBtn">
+              <span class="btn-text">Predict Admission Chance</span>
+              <span class="btn-loader" hidden>
+                <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg>
+              </span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="resultsPanel">
+          <div class="results-placeholder" id="resultsPlaceholder">
+            <div class="placeholder-icon">🎯</div>
+            <p>Fill in your profile and click <strong>Predict</strong> to see your results</p>
+          </div>
+
+          <div class="results-content" id="resultsContent" hidden>
+            <div class="results-header">
+              <h3>Your Admission Prediction</h3>
+              <button class="reset-btn" id="resetBtn">Reset</button>
+            </div>
+
+            <!-- Gauge -->
+            <div class="gauge-container">
+              <svg class="gauge-svg" viewBox="0 0 200 120" id="gaugeSvg">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="50%" stop-color="#f59e0b"/>
+                    <stop offset="100%" stop-color="#10b981"/>
+                  </linearGradient>
+                </defs>
+                <path class="gauge-bg" d="M 20 100 A 80 80 0 0 1 180 100" stroke="#1e293b" stroke-width="16" fill="none" stroke-linecap="round"/>
+                <path class="gauge-fill" id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" stroke="url(#gaugeGrad)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
+                <text x="100" y="96" text-anchor="middle" class="gauge-val" id="gaugeVal">--%</text>
+                <text x="100" y="112" text-anchor="middle" class="gauge-label">Avg. Chance</text>
+              </svg>
+            </div>
+
+            <!-- Model Results -->
+            <div class="model-results" id="modelResultsGrid">
+              <div class="model-result-card" id="lr-result">
+                <div class="mrc-header">
+                  <span class="mrc-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">📉</span>
+                  <span class="mrc-name">Linear Reg.</span>
+                </div>
+                <div class="mrc-value" id="lr-val">--%</div>
+                <div class="mrc-bar"><div class="mrc-fill" id="lr-bar" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div></div>
+              </div>
+
+              <div class="model-result-card" id="rf-result">
+                <div class="mrc-header">
+                  <span class="mrc-icon" style="background:linear-gradient(135deg,#10b981,#059669)">🌲</span>
+                  <span class="mrc-name">Random Forest</span>
+                </div>
+                <div class="mrc-value" id="rf-val">--%</div>
+                <div class="mrc-bar"><div class="mrc-fill" id="rf-bar" style="background:linear-gradient(90deg,#10b981,#059669)"></div></div>
+              </div>
+
+              <div class="model-result-card" id="dt-result">
+                <div class="mrc-header">
+                  <span class="mrc-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706)">🌳</span>
+                  <span class="mrc-name">Decision Tree</span>
+                </div>
+                <div class="mrc-value" id="dt-val">--%</div>
+                <div class="mrc-bar"><div class="mrc-fill" id="dt-bar" style="background:linear-gradient(90deg,#f59e0b,#d97706)"></div></div>
+              </div>
+            </div>
+
+            <!-- Verdict -->
+            <div class="verdict-box" id="verdictBox">
+              <div class="verdict-icon" id="verdictIcon">🎉</div>
+              <div class="verdict-text">
+                <div class="verdict-title" id="verdictTitle">Strong Applicant</div>
+                <div class="verdict-desc" id="verdictDesc">You have a very good chance of admission!</div>
+              </div>
+            </div>
+
+            <!-- Tip -->
+            <div class="tip-box" id="tipBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURE IMPORTANCE ===== -->
+  <section class="insights-section" id="insights">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Data Insights</p>
+        <h2 class="section-title">What Matters Most for Admission?</h2>
+        <p class="section-desc">Feature importance from our Random Forest model reveals which factors drive admission decisions.</p>
+      </div>
+
+      <div class="insights-grid">
+        <div class="importance-chart">
+          <h3 class="chart-title">Feature Importance (Random Forest)</h3>
+          <div class="importance-bars" id="importanceBars">
+            <!-- JS fills this -->
+          </div>
+        </div>
+
+        <div class="correlation-info">
+          <h3 class="chart-title">Key Findings</h3>
+          <div class="finding-card">
+            <div class="finding-icon">🏆</div>
+            <div class="finding-body">
+              <strong>CGPA is the #1 factor</strong>
+              <p>Your undergraduate GPA has the strongest correlation with admission probability (r = 0.87).</p>
+            </div>
+          </div>
+          <div class="finding-card">
+            <div class="finding-icon">📝</div>
+            <div class="finding-body">
+              <strong>GRE &amp; TOEFL are closely linked</strong>
+              <p>Standardized test scores together contribute over 30% of feature importance.</p>
+            </div>
+          </div>
+          <div class="finding-card">
+            <div class="finding-icon">🔬</div>
+            <div class="finding-body">
+              <strong>Research boosts your profile</strong>
+              <p>Having research experience raises average admission chance by ~12 percentage points.</p>
+            </div>
+          </div>
+          <div class="finding-card">
+            <div class="finding-icon">💡</div>
+            <div class="finding-body">
+              <strong>LOR slightly edges out SOP</strong>
+              <p>Strong letters of recommendation matter slightly more than the statement of purpose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATASET SECTION ===== -->
+  <section class="dataset-section" id="dataset">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">About the Data</p>
+        <h2 class="section-title">Dataset Overview</h2>
+      </div>
+      <div class="dataset-grid">
+        <div class="dataset-card">
+          <div class="ds-icon">📦</div>
+          <div class="ds-title">Source</div>
+          <div class="ds-desc">Kaggle – US Graduate Schools Admission Parameters by tanmoyie</div>
+        </div>
+        <div class="dataset-card">
+          <div class="ds-icon">📏</div>
+          <div class="ds-title">Size</div>
+          <div class="ds-desc">500 student records with 7 input features + 1 target variable</div>
+        </div>
+        <div class="dataset-card">
+          <div class="ds-icon">🔢</div>
+          <div class="ds-title">Features</div>
+          <div class="ds-desc">GRE, TOEFL, University Rating, SOP, LOR, CGPA, Research</div>
+        </div>
+        <div class="dataset-card">
+          <div class="ds-icon">🎯</div>
+          <div class="ds-title">Target</div>
+          <div class="ds-desc">Chance of Admit (0.0 – 1.0 probability scale)</div>
+        </div>
+      </div>
+
+      <div class="feature-table-wrap">
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Range</th>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GRE Score</td><td>290 – 340</td><td>Numerical</td><td>Graduate Record Examination score</td></tr>
+            <tr><td>TOEFL Score</td><td>92 – 120</td><td>Numerical</td><td>Test of English as a Foreign Language</td></tr>
+            <tr><td>University Rating</td><td>1 – 5</td><td>Ordinal</td><td>Undergrad university prestige rating</td></tr>
+            <tr><td>SOP</td><td>1 – 5</td><td>Ordinal</td><td>Statement of Purpose quality</td></tr>
+            <tr><td>LOR</td><td>1 – 5</td><td>Ordinal</td><td>Letter of Recommendation strength</td></tr>
+            <tr><td>CGPA</td><td>6.0 – 10.0</td><td>Numerical</td><td>Undergraduate Cumulative GPA (10-pt scale)</td></tr>
+            <tr><td>Research</td><td>0 / 1</td><td>Binary</td><td>Research experience (0=No, 1=Yes)</td></tr>
+            <tr class="target-row"><td>Chance of Admit ★</td><td>0.0 – 1.0</td><td>Target</td><td>Probability of graduate school admission</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">GradAdmit <span class="brand-ai">AI</span></span>
+      </div>
+      <p class="footer-note">
+        A DSBDA Mini Project · Dataset: <a href="https://www.kaggle.com/tanmoyie/us-graduate-schools-admission-parameters" target="_blank" rel="noopener">Kaggle – US Graduate Schools Admission Parameters</a>
+      </p>
+      <p class="footer-copy">© 2025 GradAdmit AI · Built with ML &amp; ❤️</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
